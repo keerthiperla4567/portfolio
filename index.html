@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keerthi Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;scroll-behavior:smooth;}
+
+/* 🌿 Green + Earthy + Sky Blue Theme */
+body{
+  background:linear-gradient(135deg,#e8f5e9,#c8e6c9,#e3f2fd);
+  color:#2e3d2f;
+}
+
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  background:rgba(255,255,255,0.9);
+  backdrop-filter:blur(8px);
+  padding:12px;
+  text-align:center;
+  z-index:1000;
+}
+nav a{color:#2e3d2f;margin:0 15px;text-decoration:none;transition:0.3s;font-weight:500;}
+nav a:hover{color:#4caf50;}
+
+header{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+header img{
+  width:170px;height:170px;border-radius:50%;border:3px solid #4caf50;
+}
+
+.typing{
+  color:#4caf50;
+  margin-top:15px;
+  font-weight:bold;
+  font-size:1.3rem;
+}
+
+section{padding:80px 20px;text-align:center;}
+
+.card-container{display:flex;flex-wrap:wrap;justify-content:center;}
+
+.card{
+  background:#ffffff;
+  padding:20px;margin:10px;width:250px;border-radius:15px;
+  transition:0.4s;
+  border:1px solid #e0e0e0;
+}
+.card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+.contact input,.contact textarea{
+  width:80%;margin:10px;padding:10px;border:1px solid #dcdcdc;border-radius:5px;background:#fff;color:#333;
+}
+.contact button{
+  padding:10px 20px;border:none;background:#4caf50;color:white;border-radius:5px;cursor:pointer;
+}
+
+.social-icons a{
+  color:#2e3d2f;
+  font-size:22px;
+  margin:0 10px;
+  transition:0.3s;
+}
+.social-icons a:hover{color:#4caf50;}
+
+footer{
+  height:80px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#c8e6c9;
+}
+
+.fade{opacity:0;transform:translateY(30px);transition:1s;}
+.show{opacity:1;transform:translateY(0);} 
+
+.resume-btn{
+  margin-top:15px;padding:10px 20px;background:#4caf50;color:white;border:none;border-radius:5px;cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#projects">Projects</a>
+  <a href="#certifications">Certifications</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<header id="home">
+  <img src="keerthi.jpeg" alt="profile">
+  <h1>Keerthi</h1>
+  <div class="typing" id="typing"></div>
+  <a href="resume.pdf" download>
+  <button class="resume-btn">Download Resume</button>
+</a>
+</header>
+
+<section id="about" class="fade">
+  <h2>About Me</h2>
+  <p>I am a B.Tech 2nd year student passionate about web development and AI.</p>
+</section>
+
+<section id="skills" class="fade">
+  <h2>Skills</h2>
+  <div class="card-container">
+    <div class="card">HTML</div>
+    <div class="card">CSS</div>
+    <div class="card">JavaScript</div>
+    <div class="card">Java</div>
+  </div>
+</section>
+
+<section id="projects" class="fade">
+  <h2>Projects</h2>
+  <div class="card-container">
+    <div class="card">
+      <h3>AI Travel Project</h3>
+      <p>Smart travel planning using AI.</p>
+    </div>
+  </div>
+</section>
+
+<section id="certifications" class="fade">
+  <h2>Certifications</h2>
+  <div class="card-container">
+    <div class="card">DevX Full Stack Development</div>
+    <div class="card">IBM AI Fundamentals</div>
+    <div class="card">Canva Certificate</div>
+  </div>
+</section>
+
+<section id="contact" class="fade">
+  <h2>Contact Me</h2>
+  <div class="contact">
+    <input type="text" placeholder="Your Name">
+    <input type="email" placeholder="Your Email">
+    <textarea rows="4" placeholder="Message"></textarea>
+    <br>
+    <button onclick="sendMsg()">Send</button>
+
+    <div class="social-icons" style="margin-top:15px;">
+      <a href="#"><i class="fab fa-linkedin"></i></a>
+      <a href="#"><i class="fab fa-github"></i></a>
+      <a href="mailto:your@email.com"><i class="fas fa-envelope"></i></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Keerthi Portfolio</p>
+</footer>
+
+<script>
+const text=["Student","Learner"];
+let i=0,j=0,current="",isDeleting=false;
+function type(){
+  current=text[i];
+  if(!isDeleting){
+    document.getElementById("typing").innerText=current.substring(0,j++);
+    if(j>current.length){isDeleting=true;setTimeout(type,1000);return;}
+  }else{
+    document.getElementById("typing").innerText=current.substring(0,j--);
+    if(j==0){isDeleting=false;i=(i+1)%text.length;}
+  }
+  setTimeout(type,isDeleting?50:100);
+}
+type();
+
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.classList.add("show");}
+  });
+});
+document.querySelectorAll(".fade").forEach(el=>observer.observe(el));
+
+function sendMsg(){alert("Message sent!");}
+</script>
+
+</body>
+</html>
